@@ -16,6 +16,7 @@ import {
 } from 'lucide-react';
 import {
   loadWorkspaceData,
+  demoMode,
   persistRosterSnapshot,
   saveSingleRosterEntry,
 } from './lib/supabase';
@@ -297,6 +298,7 @@ export default function App() {
             <p className="text-xs sm:text-sm text-slate-400 mt-0.5">
               {workspace.employees.length} Staff • {workspace.brands.length} D2C Brands •{' '}
               {workspace.pods.length} Pods • {workspace.processes.length} Core Processes
+              {demoMode && " • Demo — changes saved in this browser only"}
             </p>
           </div>
 

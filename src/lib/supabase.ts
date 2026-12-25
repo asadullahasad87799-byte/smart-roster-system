@@ -17,13 +17,13 @@ import type {
 const supabaseUrl = import.meta.env.VITE_SUPABASE_URL as string | undefined;
 const supabaseAnonKey = import.meta.env.VITE_SUPABASE_ANON_KEY as string | undefined;
 
-if (!supabaseUrl || !supabaseAnonKey) {
-  throw new Error(
-    'Missing Supabase credentials. Check VITE_SUPABASE_URL and VITE_SUPABASE_ANON_KEY in .env.local'
-  );
-}
-
-export const supabase = createClient(supabaseUrl, supabaseAnonKey);
+export const demoMode = !supabaseUrl || !supabaseAnonKey;
+export const supabase = demoMode
+  ? createClient("https://demo.invalid", "demo", {
+      auth: { persistSession: false, autoRefreshToken: false, detectSessionInUrl: false },
+      global: { fetch: async (input, init) => (await import("./demo")).demoFetch(input, init) },
+    })
+  : createClient(supabaseUrl!, supabaseAnonKey!);
 
 /**
  * Ensures a roster header exists for the requested month (e.g. '2027-01')
